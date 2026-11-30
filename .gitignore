@@ -3,6 +3,7 @@
 __pycache__/
 *.py[cod]
 /configs
-/outputs/movie_wechat.html
+# Generated reports, upload receipts and local visual study archives.
+/outputs/
 /docs
 CONTEXT.md

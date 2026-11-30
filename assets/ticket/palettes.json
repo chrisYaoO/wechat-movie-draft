@@ -1,0 +1,23 @@
+{
+  "空枪": {
+    "paper": "#e5e1d7",
+    "rule": "#beb7a7",
+    "rating_text": "#574f3d",
+    "title": "#6e4e45",
+    "subtitle": "#74635d"
+  },
+  "无可奈何": {
+    "paper": "#d7dfe5",
+    "rule": "#a7b4be",
+    "rating_text": "#3d4c57",
+    "title": "#456e6b",
+    "subtitle": "#5d7473"
+  },
+  "给阿嬷的情书": {
+    "paper": "#d7e3e5",
+    "rule": "#a7bbbe",
+    "rating_text": "#3d5357",
+    "title": "#6e4745",
+    "subtitle": "#745e5d"
+  }
+}

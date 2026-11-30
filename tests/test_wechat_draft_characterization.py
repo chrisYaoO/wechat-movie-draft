@@ -156,10 +156,11 @@ class WechatUploadCharacterizationTest(unittest.TestCase):
         with patch(
             "services.wechat_service.WeChatConfiguration.load",
             return_value=TEST_CONFIG,
-        ):
+        ), patch("services.wechat_service.sampled_palette", return_value={"paper": "#eee"}):
             result = upload_images(movies)
 
         self.assertIs(result, movies)
+        self.assertEqual(movies[0]["palette"], {"paper": "#eee"})
         self.assertEqual(movies[0]["image_url"], "https://mmbiz.qpic.cn/movie-a")
         get_access_token.assert_called_once_with()
         image_crawler.assert_called_once_with("1295644", "2913554676")

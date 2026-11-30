@@ -1,0 +1,22 @@
+{
+  "upper": {
+    "sha256": "0112af71df604ea763b8bf3e5940f64fade83522ca85f7b03e777c552a0ab7c8",
+    "status": "uploaded",
+    "url": "http://mmbiz.qpic.cn/mmbiz_png/kiaRBezROzO2gZYdtLpDDXsulknOmo9SaauY4x83c6Cct0A7GbKguOpFqmxFPtiaYkNJKlRu3YIExmPgGicOdqJ7t42jgcMStnibelV9Lsyib5hU/0?from=appmsg",
+    "alpha_verified": true,
+    "hosted_size": [
+      1122,
+      9
+    ]
+  },
+  "lower": {
+    "sha256": "99b2cdb622a52137f1b09c69e93cfc50add7f803bb4c81e7bb79d1697c4088fc",
+    "status": "uploaded",
+    "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/kiaRBezROzO0WiaicfcbcmyJCCVhRaMcuia4bRcKd8sBIPm7LBCiasuk4JQzKvIibGB8xqUuoTwWia4cZt59xaEE9upB8rJP4k9sibto8T7tlPoPQBk/0?from=appmsg",
+    "alpha_verified": true,
+    "hosted_size": [
+      1122,
+      3
+    ]
+  }
+}

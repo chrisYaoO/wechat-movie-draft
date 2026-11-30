@@ -14,11 +14,11 @@ flowchart LR
     D --> E[Create WeChat draft]
 ```
 
-- Preserves Google Sheets row order.
+- Sorts selected movies by viewing date.
 - Shows the current movie and stage in the command window.
 - Writes the Preview to `outputs/movie_wechat.html`.
 - Stops before draft creation if a poster upload fails.
-- Never modifies Google Sheets or `templates/movie_template.html`.
+- Never modifies Google Sheets or the source template.
 
 ## Project Layout
 
@@ -34,7 +34,8 @@ flowchart LR
 |   |-- poster_loader.py              # Poster download and compression
 |   `-- wechat_client.py              # WeChat API client
 |-- utils/google_sheets.py            # Read-only Google Sheets adapter
-|-- templates/movie_template.html     # Source article template
+|-- templates/movie_template_ticket_compatible.html # Final ticket template
+|-- assets/ticket/                    # Saved palettes and transparent tear-line assets
 `-- tests/                             # Offline tests
 ```
 
@@ -201,3 +202,25 @@ Windows PowerShell:
 ```
 
 Tests use fake external adapters and do not create real drafts.
+
+## Final ticket template
+
+`run_wechat.command` → `wechat.py` → `services/draft_workflow.py` uses
+`templates/movie_template_ticket_compatible.html`. The final template keeps native
+text and default fonts, a plain 24px score, an 80px vertical separator, review-side
+semicircles, and 12px concave bottom corners. It omits the review area when empty.
+`services/ticket_style.py` samples muted colors from each poster and preserves the
+three approved palette overrides. Stable line assets and hosted URLs live in
+`assets/ticket/`; generation does not depend on study outputs.
+
+To create one combined report from the macOS launcher, enter `2026` for year and
+`9 11` for month. For a command-line report:
+
+```sh
+.venv/bin/python wechat_preview_ticket.py 2026 9 11 --upload
+```
+
+The previous failed phone-compatible experiment is retained in
+`outputs/ticket-fixed-dash-2026-09/` with phone screenshots, its template and upload
+receipt. It is a historical archive; its study scripts reference deleted study
+inputs. The approved combined report and receipt remain in `outputs/`.

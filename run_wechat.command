@@ -15,6 +15,7 @@ if [[ -z "$python" ]]; then
     exit 1
 fi
 
+echo "Using final movie ticket template."
 "$python" wechat.py
 exit_code=$?
 

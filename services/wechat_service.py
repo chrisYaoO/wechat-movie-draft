@@ -6,6 +6,7 @@ from services.draft_workflow import (
     render_preview,
 )
 from services.poster_loader import load_poster
+from services.ticket_style import palettes_by_name, sampled_palette
 from services.wechat_client import WeChatClient, WeChatConfiguration
 
 
@@ -43,6 +44,7 @@ def upload_images(movie_list, client=None):
         movie_id = movie["movie_id"]
 
         png_image = load_poster(movie_id, movie["image_id"])
+        movie["palette"] = palettes_by_name().get(movie["name"]) or sampled_palette(png_image)
         movie["image_url"] = client.upload_image(f"{movie_id}.png", png_image)
         print("Image uploaded for ", movie["name"])
 

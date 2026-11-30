@@ -6,12 +6,13 @@ from jinja2 import Template
 
 from services.draft_selection import DraftMovie, DraftPeriod, select_draft_movies
 from services.poster_loader import load_poster
+from services.ticket_style import prepare_movie, line_urls
 from services.wechat_client import WeChatClient, WeChatConfiguration
 from utils.google_sheets import read_draft_sheet
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_TEMPLATE_PATH = PROJECT_ROOT / "templates" / "movie_template.html"
+DEFAULT_TEMPLATE_PATH = PROJECT_ROOT / "templates" / "movie_template_ticket_compatible.html"
 DEFAULT_PREVIEW_PATH = PROJECT_ROOT / "outputs" / "movie_wechat.html"
 
 
@@ -36,7 +37,7 @@ def render_preview(
     preview_path: Path = DEFAULT_PREVIEW_PATH,
 ) -> str:
     template_source = template_path.read_text(encoding="utf-8")
-    html = Template(template_source).render(items=movies)
+    html = Template(template_source).render(items=movies, **line_urls())
     preview_path.parent.mkdir(parents=True, exist_ok=True)
     preview_path.write_text(html, encoding="utf-8")
     return html
@@ -59,8 +60,10 @@ class DraftWorkflow:
         renderer: Callable = render_preview,
         preview_path: Path = DEFAULT_PREVIEW_PATH,
         progress: Callable[[str], None] = ignore_progress,
+        movie_preparer: Callable = None,
     ):
         self.client = client
+        self.movie_preparer = movie_preparer
         self.sheet_reader = sheet_reader
         self.poster_loader = poster_loader
         self.renderer = renderer
@@ -85,6 +88,8 @@ class DraftWorkflow:
             prefix = f"[{index}/{len(movies)}] {display_name}"
             self.progress(f"{prefix}: downloading poster...")
             poster = self.poster_loader(movie.movie_id, movie.image_id)
+            if self.movie_preparer is not None:
+                self.movie_preparer(movie, poster)
             self.progress(f"{prefix}: uploading poster to WeChat...")
             movie.image_url = self.client.upload_image(f"{movie.movie_id}.png", poster)
             self.progress(f"{prefix}: poster uploaded.")
@@ -108,4 +113,4 @@ def run_draft(
     progress: Callable[[str], None] = ignore_progress,
 ) -> DraftRunResult:
     client = WeChatClient(WeChatConfiguration.load())
-    return DraftWorkflow(client, progress=progress).run(period, digest)
+    return DraftWorkflow(client, progress=progress, movie_preparer=prepare_movie).run(period, digest)

@@ -1,6 +1,10 @@
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
 
 from services.draft_selection import DraftPeriod
 from services.draft_workflow import DraftWorkflow, normalize_digest, render_preview
@@ -38,6 +42,45 @@ class DraftWorkflowTest(unittest.TestCase):
         ["6/2", "Movie A", "Director A", "2020", "5", "A", "1", "11"],
         ["6/1", "Movie B", "Director B", "2021", "4", "B", "2", "22"],
     ]
+
+    def test_launcher_run_uses_final_ticket_for_combined_period(self):
+        from services.draft_workflow import run_draft
+
+        client = FakeWeChatClient()
+        image = BytesIO()
+        Image.new("RGB", (10, 15), "#d8ad4c").save(image, format="JPEG")
+        rows = [
+            ["9/2", "空枪", "韩延", "2026", " 4.0 ", "影评", "1", "11"],
+            ["11/1", "Movie B", "Director B", "2021", "4", "", "2", "22"],
+        ]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            preview = Path(temp_dir) / "report.html"
+            factory = DraftWorkflow
+
+            def workflow(client, progress, movie_preparer):
+                return factory(
+                    client, progress=progress, movie_preparer=movie_preparer,
+                    sheet_reader=lambda status, year: (self.headers, rows),
+                    poster_loader=lambda *args: image.getvalue(), preview_path=preview,
+                )
+
+            with patch("services.draft_workflow.WeChatConfiguration.load"), patch(
+                "services.draft_workflow.WeChatClient", return_value=client
+            ), patch("services.draft_workflow.DraftWorkflow", side_effect=workflow):
+                result = run_draft(DraftPeriod("2026", 9, 11), "")
+            html = preview.read_text()
+
+        self.assertEqual(result.title, "2026 9-11月观影")
+        self.assertEqual(result.movie_count, 2)
+        self.assertEqual(len(client.drafts), 1)
+        self.assertIn("border-radius:0 12px 0 0", html)
+        self.assertEqual(html.count("margin:-20px 0 0"), 2)
+        self.assertIn("color:#6a7989", html)
+        self.assertIn("#beb7a7", html)
+        self.assertNotIn("font-family", html)
+        self.assertNotIn("data:image", html)
+        self.assertNotIn(" 4.0 ", html)
+        self.assertEqual(html.count("<img "), 5)
 
     def test_complete_offline_draft_run_returns_structured_result(self):
         client = FakeWeChatClient()

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0; padding:0; background:#fff">
+<section style="max-width:600px; margin:0 auto; padding:6px; box-sizing:border-box">
+{% for item in items %}
+  <section style="margin:0 0 {% if loop.last %}0{% else %}24px{% endif %}; padding:0">
+    <section style="border:2px solid {{ item.palette.rule }}; border-bottom:0; border-radius:16px 16px 0 0; background:{{ item.palette.paper }}">
+      {% if item.image_url %}<img src="{{ item.image_url|e }}" alt="{{ (item.name or item.subname)|e }}海报" style="display:block; width:100%; max-width:100%; height:auto; margin:0; border-radius:14px 14px 0 0">{% endif %}
+      <img src="{{ upper_line_url|e }}" alt="" style="display:block; width:100%; max-width:100%; height:auto; margin:0; padding:0; border:0; vertical-align:top">
+    </section>
+    <section style="border-left:2px solid {{ item.palette.rule }}; border-right:2px solid {{ item.palette.rule }}; background:{{ item.palette.paper }}">
+      <section style="padding:{% if item.comment %}22.5px 0 13.5px{% else %}22.25px 0 13.75px{% endif %}">
+        <section style="display:table; table-layout:fixed; width:100%; border-collapse:separate; border-spacing:0">
+          <section style="display:table-cell; width:80px; padding:0; vertical-align:middle">
+            <section style="display:table; width:56px; height:56px; margin:0 auto; background:transparent; border-radius:0"><span style="display:table-cell; width:56px; height:56px; margin:0; padding:0; text-align:center; vertical-align:middle; color:{{ item.palette.rating_text }}; font-size:24px; font-weight:500; line-height:1">{{ item.rating|trim|e }}</span></section>
+          </section>
+          <section style="display:table-cell; width:2px; padding:0; vertical-align:middle"><section style="width:2px; height:80px; margin:0; padding:0; box-sizing:border-box; border-left:2px solid {{ item.palette.rule }}"></section></section>
+          <section style="display:table-cell; padding:0 16px 0 12px; vertical-align:middle; word-wrap:break-word">
+            <h2 style="margin:0; color:{{ item.palette.title }}; font-size:21px; font-weight:600; line-height:1.4; text-align:left; word-wrap:break-word">{{ (item.name or item.subname)|e }}</h2>
+            {% if item.name and item.subname %}<p style="margin:4px 0 0; color:{{ item.palette.subtitle }}; font-size:13px; font-weight:400; line-height:1.6; text-align:left; word-wrap:break-word">{{ item.subname|e }}</p>{% endif %}
+            <p style="margin:8px 0 0; padding:0; color:#6a7989; font-size:13px; font-weight:400; line-height:1.6; text-align:left"><span style="display:inline-block; margin-right:12px">{{ item.director|e }}</span><span style="display:inline-block; padding-left:12px; border-left:1px solid {{ item.palette.rule }}; line-height:1">{{ item.year|e }}</span></p>
+          </section>
+        </section>
+      </section>
+    </section>
+    {% if item.comment %}
+    <section style="display:table; table-layout:fixed; width:100%; margin:0; padding:0; border-collapse:separate; border-spacing:0; font-size:0; line-height:0">
+      <section style="display:table-cell; width:10px; padding:0; vertical-align:top"><section style="height:10px; margin:0; background:{{ item.palette.paper }}"></section><section style="height:10px; margin:0; background:{{ item.palette.paper }}"></section><section style="width:10px; height:20px; margin:-20px 0 0; padding:0; box-sizing:border-box; background:#fff; border:2px solid {{ item.palette.rule }}; border-left:0; border-radius:0 10px 10px 0"></section></section>
+      <section style="display:table-cell; padding:0; vertical-align:top"><section style="height:10px; margin:0; background:{{ item.palette.paper }}"></section><section style="height:10px; margin:0; background:{{ item.palette.paper }}"><img src="{{ lower_line_url|e }}" alt="" style="display:block; width:100%; max-width:100%; height:auto; margin:0; padding:0; border:0; vertical-align:top"></section></section>
+      <section style="display:table-cell; width:10px; padding:0; vertical-align:top"><section style="height:10px; margin:0; background:{{ item.palette.paper }}"></section><section style="height:10px; margin:0; background:{{ item.palette.paper }}"></section><section style="width:10px; height:20px; margin:-20px 0 0; padding:0; box-sizing:border-box; background:#fff; border:2px solid {{ item.palette.rule }}; border-right:0; border-radius:10px 0 0 10px"></section></section>
+    </section>
+    <section style="border-left:2px solid {{ item.palette.rule }}; border-right:2px solid {{ item.palette.rule }}; background:{{ item.palette.paper }}"><p style="margin:0; padding:16px; color:#3d3d3d; font-size:16px; font-weight:400; line-height:1.85; text-align:left; text-indent:0; word-wrap:break-word">{{ item.comment|e }}</p></section>
+    {% endif %}
+    <section style="display:table; table-layout:fixed; width:100%; margin:0; padding:0; border-collapse:separate; border-spacing:0; font-size:0; line-height:0">
+      <section style="display:table-cell; width:12px; padding:0; vertical-align:top; background:{{ item.palette.paper }}"><section style="width:12px; height:12px; margin:0; box-sizing:border-box; background:#fff; border-top:2px solid {{ item.palette.rule }}; border-right:2px solid {{ item.palette.rule }}; border-radius:0 12px 0 0"></section></section>
+      <section style="display:table-cell; padding:0; vertical-align:top; background:{{ item.palette.paper }}"><section style="height:12px; margin:0; box-sizing:border-box; border-bottom:2px solid {{ item.palette.rule }}"></section></section>
+      <section style="display:table-cell; width:12px; padding:0; vertical-align:top; background:{{ item.palette.paper }}"><section style="width:12px; height:12px; margin:0; box-sizing:border-box; background:#fff; border-top:2px solid {{ item.palette.rule }}; border-left:2px solid {{ item.palette.rule }}; border-radius:12px 0 0 0"></section></section>
+    </section>
+  </section>
+{% endfor %}
+</section>
+</body>
+</html>
